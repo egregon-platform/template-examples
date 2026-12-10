@@ -9,14 +9,8 @@ local taskMemory = import '../team/memory.libsonnet';
 function(namespace, workspace)
   local bank = 'default';
   local chatFilter = [{ tags: ['ctx:chat'], match: 'all_strict' }];
-  // Static vacancy cards use exactly one tag; no chat, accepted or task policy can also select that set.
-  // No extraction stage produces these facts, and Jobs receives no publish/retain capability.
-  local jobsFilter = [{ tags: ['jobs'], match: 'exact' }];
-  // Prepared vendor guides: all own tags stay in this namespace, never in chat/Canon/Reality/jobs.
-  // As with jobs, no extraction stage publishes facts into this MM-only family.
+  // Prepared vendor guides stay in this MM-only family, separate from chat and Canon/Reality.
   local modernWebGuidanceFilter = [{ tags: ['Modern_Web_Guidance:*'], match: 'within_strict' }];
-  // Reuse the owner's existing, authorized Routes; no duplicate ProviderAuth or credentials in development.
-  local route(name) = { kind: 'Route', namespace: 'development', name: name };
   local planner = {
     model: project.models.planner.model,
     route: project.models.planner.route,

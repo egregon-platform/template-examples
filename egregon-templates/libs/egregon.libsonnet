@@ -332,7 +332,7 @@ local resource(kind, name, namespace, spec, wave, annotations, labels) = {
 
   // The native RBAC group of an AgentsGroup, the subject (kind Group, apiGroup rbac.authorization.k8s.io) of a RoleBinding or
   // ClusterRoleBinding: egregon:agentsgroup:<full Workspace path>/<namespace>/<group name>, for example
-  // egregon:agentsgroup:root:test1/development/workers. Pure: no renderer context. The Go owner of the formula is
+  // egregon:agentsgroup:root:example/team/workers. Pure: no renderer context. The Go owner of the formula is
   // services/egregon/core/agentsgroup (NativeGroupName); this is the one declaration-side copy, keep the two identical.
   nativeGroupName(workspacePath, namespace, name):: 'egregon:agentsgroup:' + workspacePath + '/' + namespace + '/' + name,
 

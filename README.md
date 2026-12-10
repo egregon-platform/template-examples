@@ -68,14 +68,13 @@ The **View** and **watchdog** have their own instructions for an existing namesp
 
 ## Permissions and cleanup
 
-The development team, development chat and dispatcher preserve the source team's **Workspace-administrative** model. Role responsibilities are not IAM boundaries. This example is for an installation owner who deliberately grants those rights; it does not claim to be a least-privilege production team.
+The development team, development chat and dispatcher preserve the source team's **Workspace-administrative** model. Role responsibilities are not IAM boundaries. A shared Sandbox is also not an OS isolation boundary: members share the host and may access one another’s files and credentials; use separate Sandboxes for mutually untrusted participants. This example is for an installation owner who deliberately grants those rights; it does not claim to be a least-privilege production team.
 
 The workflow and watchdog use narrower grants. A View publishes no viewing grants by itself; its owner grants access to the intended audience.
 
 Delete personally created Runs through the `template-runs` MCP (`egregon run delete`), not raw API deletion. Finish task work and pending memory operations first; preserve shared resources used by other Runs. Check cleanup completion rather than treating `delete_accepted` as removal of all resources. The View's separately maintained input and operator-created integration bindings have explicit cleanup instructions in their example.
 
-## Source and status
+## Source
 
 The original role prompts, watchdog detector, compaction instructions and memory mechanisms come from `zefir01/ai-platform` revision `eace10d0ad3d4b7df0b30d0d94e056bd177c8ae1`. Installation-specific inputs are being separated from those mechanisms. Kubernetes helper functions reuse the public bootstrap library from `zefir01/egregon-bootstrap-templates` revision `1770a9b10ae59ff4e5ddace6b4c3192760adaad2`.
 
-This initial publication is a development candidate. Live example checks are in progress; a successful local render is not a claim that the corresponding agent task passed.

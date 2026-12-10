@@ -46,6 +46,9 @@ The HTTP `POST <api>/calls` body selects that MCP's `enqueue` function:
 
 Use `Authorization: Bearer <the client's key>` and an `Idempotency-Key` for the logical external call. Parse the actual enqueue outcome and retain its `task_id`; accepted enqueue does not mean workflow completion. Use the Queue's `subscribe`/`get_task` tools through the same ExternalClient interface to observe the task and final result; asynchronous results are delivered through its inbox/lease/ACK protocol. A new CLI/API logical request is not a retry of the previous one merely because it has the same payload.
 
+The business result is in the subscription's **PROGRESS** message; **FINAL** is a closure marker with a count, not the request decision. Handle the result before acknowledging its ExternalClient inbox lease. Retain the opaque result cursor after processing; if a delivery is missed, subscribe again with `after` set to that cursor (omit it when no result was processed). Do not treat a FINAL count larger than the results you actually processed as success: resume the stored stream or report the gap. Replaying a subscription does not enqueue another business task.
+
+
 ## State and validation
 
 `steps.py` owns the transitions. Agents supply JSON results; the script verifies the current caller's native identity, exact result fields/types, task identity and current phase. Budget approval must agree with the numeric comparison, and final approval must agree with both reviews. Invalid results do not update state or send next-step messages.
