@@ -37,11 +37,13 @@ For **development, chat and dispatcher**, provision the shared memory host as na
 
 ```sh
 kubectl create namespace <namespace>  # a fresh namespace for this installation
-jsonnet --ext-str-file project=config.local.json --ext-str workspace=<your-Workspace> memory-host.jsonnet > memory-host.local.json
+jsonnet --ext-str-file project=config.local.json \
+  --tla-str namespace_uid="$(kubectl get namespace <namespace> -o jsonpath='{.metadata.uid}')" \
+  memory-host.jsonnet > memory-host.local.json
 kubectl apply -f memory-host.local.json
 ```
 
-The runtime ConfigMap mounted by the host is created by the setup below; no memory task is sent until setup and prerequisites are available. The namespace's ordinary deletion collects this namespaced host; if you keep the namespace, retire the unused host explicitly after all memory work closes.
+The host has an ownerReference to the actual Namespace UID, in addition to the transient Agent membership references the platform maintains. This keeps the shared host alive between workers. The runtime ConfigMap mounted by the host is created by the setup below; no memory task is sent until setup and prerequisites are available. The namespace's ordinary deletion collects this namespaced host; if you keep the namespace, retire the unused host explicitly after all memory work closes.
 
 
 Registration creates a source, not a running example:

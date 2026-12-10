@@ -114,7 +114,7 @@ When the task requires the human's personal acceptance, request it through a sel
 
 Use the actual main Run name/UID from your ownerReferences and the recorded identities of child Runs, revisions and operations. The lead includes its children and unfinished work in the reviewed handoff. Each assigning agent removes finished children after their result and dependent obligations are complete. Keep the main Run, three core roles and memory scaffolding until memory acceptance and your final handoff; never delete your own Run.
 
-Before memory administration, state the substantive final product, review, verification and delivery outcome in the transcript and close that chunk. Have the lead and QA close their substantive material too. The accepted result must not exist only in a later administrative message.
+Before memory administration, state the substantive final product, review, verification and delivery outcome in the transcript and close that chunk. Have the lead and QA close their substantive material too. Native close_chank exists only when history publication is enabled. The standard reviewer has retain=false: preserve its verdict in your own substantive outcome, but do not block closure on a nonexistent reviewer publication or ask it to invent a CLI fallback. The accepted result must not exist only in a later administrative message.
 
 Send the dispatcher one merge request containing:
 

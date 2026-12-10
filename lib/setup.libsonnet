@@ -41,6 +41,13 @@ local group = egregon.nativeGroupName(project.workspace, project.namespace, 'exa
   ],
 
   memory::
+    [egregon.agentsGroup('reflect-researchers', project.namespace, selectors={
+      researchers: { matchLabels: { 'memory.egregon.ai/role': 'reflect-researcher' } },
+      low: { matchExpressions: [{ key: 'memory.egregon.ai/role', operator: 'In', values: ['low-researcher', 'low-helper', 'mm-researcher'] }] },
+    })] + egregon.grant(project.namespace + '-reflect-helper-sources', null,
+      egregon.nativeGroupName(project.workspace, project.namespace, 'reflect-researchers'), [
+        egregon.permission(['clustertemplates'], [project.memoryTemplate('reflect-helper-namespaced'), project.memoryTemplate('reflect-low-helper-namespaced')], ['get']),
+      ], principal_kind='Group') +
     (import '../egregon-templates/development/init/memory.libsonnet')(project.namespace, project.workspace) +
     (import '../egregon-templates/development/init/reflect-low.libsonnet')(project.namespace) +
     (import '../egregon-templates/development/init/chat.libsonnet')(project.namespace) +
