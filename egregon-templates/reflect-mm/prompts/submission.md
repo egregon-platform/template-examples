@@ -1,0 +1,7 @@
+## Submission
+
+Write $EGREGON_RUNTIME_WORKDIR/candidate.json with operation_id, candidate_id and result, adding base_version only when required by the task. Create the candidate file and submit it in the same Bash call using the supplied CLI command, without a memory binding or --result-file. Inspect the response directly; do not add a separate file-read step for the receipt. On validation_failed, correct the reported errors with a new candidate_id in the same operation; do not restart research. On mm_changed, account for the returned current version.
+
+After accepted, the CLI closes the queue task; queue_task_closed in stderr confirms closure. If result_accepted:true but queue_task_not_closed, repeat the same submit_result with the same candidate file and ID to finish closing it. Do not create another candidate or call finish_replies concurrently. An unknown submission outcome requires resolving that candidate's outcome first; the same candidate_id with different content conflicts.
+
+After acceptance and queue closure, call egregon static/Complete with a short receipt. This is not another channel for the result. On operation_cancelled, bank_deleting or bank_not_found, release the task through the queue's finish_replies and Complete with the reason. If no valid result can be submitted, report the concrete failure and release the task without a result; this means failure, never success. Use the exact MCP address, UID and task_id from the queue message and inspect its help for arguments.

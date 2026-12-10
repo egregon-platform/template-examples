@@ -1,0 +1,6 @@
+*.local.json
+*.rendered.local.json
+__pycache__/
+*.pyc
+.kcp/
+.ssh/
