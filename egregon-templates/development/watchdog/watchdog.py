@@ -37,7 +37,7 @@ def atomic_write(path, value):
 class Native:
     def __init__(self, config):
         self.config = config
-        self.context = ssl.create_default_context(cadata=config["ca"])
+        self.context = ssl.create_default_context(cadata=config["ca"] or None)
         self.base = config["server"].rstrip("/")
 
     def get(self, path):
