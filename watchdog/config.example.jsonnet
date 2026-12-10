@@ -1,0 +1,11 @@
+{
+  // Existing namespace of the team to observe; this example does not own it.
+  namespace: 'example-development',
+  watchdog_name: 'watchdog',
+  idle_seconds: 300,
+  schedule: '* * * * *',
+  sandbox_image: 'YOUR_EGREGON_SANDBOX_IMAGE',
+  native_api: { server: 'https://YOUR_NATIVE_KCP_ENDPOINT', ca: '' },
+  models: { watchdog: { model: 'YOUR_MODEL_ID', route: { kind: 'Route', namespace: 'models', name: 'your-route' }, effort: 'low' } },
+  source: { url: 'https://github.com/zefir01/egregon-examples.git', revision: 'main' },
+}

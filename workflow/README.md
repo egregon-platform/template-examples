@@ -6,7 +6,9 @@ External application → ExternalClient → Queue
              → requirements check ┴→ writer → Queue result
 ```
 
-Install with `example=workflow` in a fresh namespace. Set `models.workflow`, the Sandbox image and public native API coordinates. This example needs neither a GitHub adapter nor project memory.
+Read `main.jsonnet` for the Queue, ExternalClient, source Template and permissions; then `worker/main.jsonnet` for the four explicit Agent declarations and their script mounts. Role texts are in `prompts/`; `steps.py` owns the state machine and `native.py` is its native API client.
+
+Use this folder's `config.example.jsonnet`. Install with `example=workflow` in a fresh namespace. Set `models.workflow`, the Sandbox image and public native API coordinates. This example needs neither a GitHub adapter nor project memory.
 
 The Queue creates a fresh worker TemplateRun for each request, up to two simultaneously. Each worker has four agents, a shared Sandbox and a mounted script ConfigMap. The intake script creates a **separate mutable state ConfigMap** owned by its intake Agent, so native GC follows the worker lifecycle and GitOps cannot reset state to the initial value. Read-only ConfigMap mounts contain code/configuration, not a writable state file.
 

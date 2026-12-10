@@ -3,7 +3,8 @@
 function(example, config)
   local p = std.parseJson(config);
   {
-    apiVersion: 'egregon.ai/v1alpha1', kind: 'ClusterTemplate',
+    apiVersion: 'egregon.ai/v1alpha1',
+    kind: 'ClusterTemplate',
     metadata: {
       name: p.namespace + '-' + example + '-setup',
       annotations: { 'egregon.ai/show-in-ui': 'true', 'egregon.ai/display-name': 'Example — ' + example },
@@ -17,7 +18,7 @@ function(example, config)
         directory: { include: 'main.jsonnet', jsonnet: { extVars: [
           { name: 'workspace', value: '$EGREGON_TEMPLATE_WORKSPACE', code: false },
           { name: 'app_name', value: '$EGREGON_TEMPLATE_APP_NAME', code: false },
-          { name: 'project', value: config, code: false },
+          { name: 'config', value: config, code: false },
         ] } },
       },
     },

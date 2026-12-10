@@ -1,24 +1,16 @@
 # Watchdog
 
-This is the existing team watchdog, installed separately from the team it observes. Set `namespace` to an **existing** development-team namespace, `models.watchdog` to your model/Route, and the public native API/image inputs. Optional `watchdog_name`, `idle_seconds` and `schedule` default to `watchdog`, 300 seconds and `* * * * *`.
+Everything specific to this agent is in this folder:
 
-Register with `example=watchdog` and invoke its setup as described at the repository root. This setup deliberately does not own the team's namespace, shared runtime ConfigMap or administrative group. It grants the observer its own entry/read/message/transcript rights.
+- `main.jsonnet`: the ConfigMap containing the script/config/crontab, Sandbox mounts, exact observation grants, model/Route and Agent prompt.
+- `watchdog.py`: deterministic observation of task Run ownership and member state, plus notification deduplication in the persistent working directory.
+- `prompt.md`: the model's bounded diagnosis after a detector notification.
+- `config.example.jsonnet`: the existing team namespace, name, threshold, cron, image and model/Route.
 
-## How it works
+The script detects a quiet candidate, not a proven deadlock. The agent rechecks it, reads the relevant messages, distinguishes an external wait from a forgotten internal handoff and contacts the exact current implementation lead when action is justified. The script, not a model acknowledgement, owns deduplication.
 
-- A Python detector runs through the Sandbox's member-local Supercronic, without spending a model call on each tick.
-- It follows actual Agent/TemplateRun ownership from an architect Run and checks the existing team role labels. It is not a generic monitor of arbitrary unlabeled agents.
-- An episode requires all members to be observably idle, with no waiting turn and all background sources available and zero. Unknown is not idle.
-- The script keeps a durable fingerprint keyed by the root Run/member lifetimes. It sends one notification for unchanged state; the model does not have to remember an acknowledgement.
-- The model rechecks the candidate, compares both sides of relevant handoffs and either identifies a concrete legitimate pause or sends one actionable message to the actual implementation lead. It does not take over implementation, restart agents or add acceptance gates.
+Register and invoke this folder as described in the root README. Its namespace must already contain a development team. This Run does not own that namespace. The actor has observation/message permissions, not membership in the team's administrator group.
 
-Sources: `egregon-templates/development/watchdog/watchdog.py` and `prompt.md`. Its script/config/crontab are read-only template inputs. Do not copy crontabs from a model turn, delete dedup state to force another notification, or turn the watchdog into a polling model loop.
+The scheduler is a Sandbox member-local Supercronic configuration, not an always-running model turn. A quiet but legitimately waiting team is not a reason to wake it. Inspect an actual detector episode to see the division between Python and model work.
 
-Useful read-only commands in the watchdog's own runtime:
-
-```sh
-python3 /opt/egregon-watchdog/watchdog.py --check
-python3 /opt/egregon-watchdog/watchdog.py --inspect-team <actual-root-Run-UID>
-```
-
-For a live check, use a test team's real work and handoffs. A completed creator handoff or an agreed pause should not cause escalation merely because all agents are Idle. Native receipt acceptance is not proof that the lead read a notification. Retire the observer through the Run MCP; its state belongs to its own Sandbox/PVC, not to the observed team.
+Delete watchdog through MCP before deleting the team installation that owns its namespace.

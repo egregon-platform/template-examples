@@ -1,27 +1,52 @@
 # Development team
 
-This is the existing Egregon development team, with its installation inputs separated from its roles. The setup creates a persistent chat and dispatcher, project memory, shared support workers and callable role Templates. A task's architect Template creates its architect, implementation lead and reviewer; the lead can then launch bounded implementers/researchers and the architect can launch QA. Task members share the task Sandbox but keep their own directories and identities.
+This is the existing development-team organisation, not a new toy process. The example's complexity comes from its real roles and memory, not from an installer hiding its agents.
 
-Use the root installation instructions with `example=development`. Set the working `repository`, `base_branch`, GitHub adapters and each role's model/Route in your local config. This setup is intentionally Workspace-administrative. It does not install host/physical-cluster/root-Workspace connections.
+## Reading order
 
-## Start a task
+- `main.jsonnet`: namespace, native API ConfigMap, permissions, skill ConfigMaps, Git sources for child role Templates, the creator chat and the persistent dispatcher. Both Agents and their prompt lists are declared here.
+- `architect/main.jsonnet`: one task Sandbox, task context/group and three explicit Agent declarations: architect, implementation lead and reviewer.
+- `implementer/main.jsonnet`, `researcher/main.jsonnet`, `qa/main.jsonnet`: the actual child Agent, prompt files and lifecycle resources. They reference the task Sandbox, not another role constructor.
+- `prompts/`: the shared and role-specific instructions; `chat/prompts/` contains the coordinator's own role texts.
+- `skills/`: skills mounted as ConfigMaps by `main.jsonnet`.
+- `memory/`: the explicit project/task memory subsystem. Start with `memory/README.md` and `memory/bank-and-policies.libsonnet` when studying memory; it is not needed to understand the simple chat example.
 
-Talk to the installed `chat`, or invoke `template/<namespace>/architect/invoke` from an Agent **in that namespace**. Read the installed `<namespace>/development-team-skills/template-launch` skill first. The complete approved assignment is the `assignment` string TLA, not a filename or a link. The required arguments are:
+`context.libsonnet` derives task addresses. It creates no agents. The shared `lib/` constructors handle ordinary platform resource mechanics. There is no `setup` object or hidden `team.actor` constructor.
 
-- `task_id`, `title`, `assignment`;
-- `dispatcher_namespace`, `dispatcher_name`;
-- `creator_namespace`, `creator_name` — the actual assigning Agent.
+## Configure
 
-Optional `sandbox_cpu_limit` and `sandbox_memory_limit` set the task's shared Sandbox budget. Choose a budget suitable for the target repository. The original small defaults are not a promise that a large checkout/build fits.
+Use this folder's `config.example.jsonnet`. Set the working GitHub repository and base branch, project instructions, per-role models/Routes, GitHub adapter references, the native API's public server/CA and memory reranking/embedding Routes. Git credentials remain in the installation's adapters.
 
-The human User/Workspace and Events destination, when available, belong in the full assignment and are distinct from the creator Agent. Keep an explicit scope and acceptance outcome. Every task and child Run is launched through `invoke`, with the full sync policy, and deleted through the Run MCP by its responsible creator after work and memory handoff are complete.
+Prompt files use explicit named placeholders where a namespace/project value is needed. Their call sites show those values. There is no runtime search-and-replace of inherited instructions.
 
-## Where to change behaviour
+## Install
 
-`egregon-templates/development/team/prompts/` contains the existing roles. `init/prompts/github.md` describes the parameterised GitHub connection; `project.libsonnet` supplies installation addresses in inherited prompt text. `models` controls model/Route selection; the implementer-medium/high/xhigh Templates deliberately select their named effort level.
+The memory host is a lazy shared environment: it is normally Suspended when no worker is running. It is therefore namespace bootstrap, not an output that blocks a TemplateRun sync wave.
 
-Project and task Canon/Reality remain separate. Memory sources are namespaced/prefixed for the installation, so they do not replace the author's live development memory. The optional frontend-reference projection starts empty: load your own authorised guidance rather than assuming that this repository contains a corpus.
+```sh
+jsonnet development/config.example.jsonnet > development.local.json
+# Edit public settings and pin source.revision.
+kubectl create namespace <configured-namespace>
+jsonnet --ext-str-file config=development.local.json \
+  --tla-str namespace_uid="$(kubectl get namespace <configured-namespace> -o jsonpath='{.metadata.uid}')" \
+  development/memory/host.jsonnet > memory-host.local.json
+kubectl apply -f memory-host.local.json
+jsonnet registration.jsonnet --tla-str example=development \
+  --tla-str-file config=development.local.json > development-source.local.json
+kubectl apply -f development-source.local.json
+# Read the resulting ClusterTemplate invoke help and invoke it normally.
+```
 
-## A small first task
+The setup supplies the host's native API ConfigMap. The host keeps a real Namespace ownerReference, so collecting the last temporary memory worker does not collect the host. Do not reuse a Namespace UID after recreating that namespace.
 
-Ask the chat to implement a small pure function on a temporary branch, verify a few representative inputs, obtain review and return the exact published revision. Explicitly say whether integration into the target branch is requested. This exercises actual task/worker ownership and handoff without requiring a deployment environment. Do not label a branch-only test as a production deployment.
+## Try a task
+
+Ask the installed chat to launch a bounded task with the architect Template, giving the real human owner, Events destination, goal, work repository, base revision and delivery constraints. Its `template-launch` skill describes the complete-assignment handoff and personal invoke.
+
+For a disposable check, request a tiny Python function and three concrete input/output cases on a temporary branch, explicitly without a main merge or rollout. Architect, lead and reviewer remain responsible for their normal work. Do not invent a reviewer chunk-closure gate: the reviewer has `retain=false`; the architect preserves its verdict in its own published outcome.
+
+Memory processing readiness and merge outcomes must be reported as observed. A `no_changes` merge with zero selected models is not a test of nonempty MM merge.
+
+## Lifecycle and trust
+
+These roles keep the original Workspace-administrator model; their responsibilities are not IAM isolation. All task roles share one task Sandbox. The creator deletes the task Run through MCP after its actual handoff. Stop/delete a separately installed watchdog before deleting the team setup that owns its namespace. Delete the setup through MCP; the namespace-owned shared memory host follows the namespace lifecycle.

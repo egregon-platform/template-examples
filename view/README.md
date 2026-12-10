@@ -5,7 +5,7 @@ This standalone View reads one ConfigMap and draws a semantic release process. I
 Choose an existing namespace in the config. Create the sample **input** separately:
 
 ```sh
-jsonnet --ext-str-file project=view.local.json --ext-str workspace=<your-Workspace> view/data.jsonnet > board.local.json
+jsonnet --ext-str-file config=view.local.json view/data.jsonnet > board.local.json
 kubectl apply -f board.local.json
 ```
 

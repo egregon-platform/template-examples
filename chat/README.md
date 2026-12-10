@@ -1,13 +1,26 @@
-# Chat with versioned prompts
+# Chat: the smallest agent example
 
-Install with `example=chat` using the root instructions and a separate namespace. This creates an interactive `chat`, its Sandbox, ConfigMap prompt parts and explicit project/chat memory. It does **not** start a development task or a dispatcher. The chat preserves the source example's Workspace-administrative scope; install it only where that is intended.
+Read `main.jsonnet` from top to bottom:
 
-Choose `models.chat.model`, `models.chat.route` and `models.chat.effort` in the installation config. The prompt sources are in `egregon-templates/development/chat/prompts/`, with shared memory/compaction instructions in the adjacent team/library directories. `project_instructions` adds your project-specific context; repository and GitHub adapter references are configuration, not hardcoded installation addresses.
+1. **Namespace** provides the installation scope.
+2. **chat-skills ConfigMap** contains `skills/answer-checklist.md`. The `egregon.ai/skill` annotation makes it discoverable; it is not automatically injected into the prompt.
+3. **AgentsGroup + grants** give this agent Workspace entry and permission to read that skill. They do not grant administrator access.
+4. **Sandbox** runs tools and keeps the working directory.
+5. **Agent** names its model, Route and Sandbox and lists all example-specific prompt parts. `prompts/chat.md` defines its role; `instructions` is an explicit operator-provided prompt; the third part tells it how to read the skill.
 
-The Agent reads prompt ConfigMaps selected by `spec.prompts_selectors`. Edit and publish the owning source, then let the setup Run successfully sync that revision. Do not edit a generated live ConfigMap and expect GitOps to keep the edit. The native runtime supplies the current identity and per-member working directory.
+The platform constructor stores the named prompt parts in a private ConfigMap and attaches the required label selector to the Agent. Its source is `../lib/egregon.libsonnet`; there is no imported chat implementation.
 
-Try a short dialogue that requires remembering a user constraint and distinguishing a proposal from a decision. A plain final answer, a saved publication and a persistent panel are different mechanisms; the included A2UI skill describes the latter two when needed. Explicit memory requests bind the installed projection, and automatic memory injection remains off as in the source chat.
+## Try it
 
-Development-task launching is available when the required role Templates and dispatcher are installed in the chat's namespace. This standalone setup is not a claim that an uninstalled team exists. Its normal conversation and memory do not require a team task.
+Follow the root README's registration/invoke commands with `chat/config.example.jsonnet`. Open the resulting `chat` Agent. Ask it to prepare a structured answer: it should read `answer-checklist` through the skills MCP.
 
-Delete the setup through the Run MCP after dependent work and memory processing finish. The temporary example namespace is owned by that setup.
+A two-turn example:
+
+- “We are choosing a Russian project name containing exactly two words. ‘Тихая гавань’ is a proposal, not an accepted name.”
+- “Which constraints are agreed? Has that name been accepted? Suggest two alternatives.”
+
+It should preserve the constraints without treating a proposal as your decision.
+
+This example does **not** install long-term memory, team templates, GitHub adapters or project administration. Conversation context still exists. The full development coordinator, including its memory mechanisms, is explicitly declared in `../development/`.
+
+Delete the owning Run through the template-runs MCP when finished.
