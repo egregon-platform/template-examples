@@ -5,5 +5,5 @@
   effort: 'low',
   sandbox_image: 'YOUR_EGREGON_SANDBOX_IMAGE',
   instructions: 'Be concise. Explain technical terms when they are first used.',
-  source: { url: 'https://github.com/zefir01/egregon-examples.git', revision: 'main' },
+  source: { url: 'https://github.com/egregon-platform/egregon-examples.git', revision: 'main' },
 }
