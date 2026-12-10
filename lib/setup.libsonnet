@@ -51,9 +51,5 @@ local group = egregon.nativeGroupName(project.workspace, project.namespace, 'exa
     [
       (import '../egregon-templates/reflect-helper/template.jsonnet')(project.sandbox_image),
       (import '../egregon-templates/reflect-researcher/template.jsonnet')(project.sandbox_image),
-      // Shared host is intentionally stopped until a memory worker joins it.
-      egregon.sandbox('memory-workers', project.namespace, project.sandbox_image,
-        annotations={ 'egregon.ai/ignore-healthcheck': 'true' },
-        resources={ requests: { cpu: '100m', memory: '128Mi' }, limits: { cpu: '2', memory: '2Gi' } }),
     ],
 }

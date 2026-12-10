@@ -33,6 +33,17 @@ Do not copy the author's ProviderAuths, credentials, physical-cluster connection
 
 ## Register and launch
 
+For **development, chat and dispatcher**, provision the shared memory host as namespace bootstrap. It is the same shared per-namespace Sandbox the source team uses; it starts only when a worker joins it. Keeping this lazy resource outside the setup Run avoids making an intentionally stopped host a sync-wave readiness barrier.
+
+```sh
+kubectl create namespace <namespace>  # a fresh namespace for this installation
+jsonnet --ext-str-file project=config.local.json --ext-str workspace=<your-Workspace> memory-host.jsonnet > memory-host.local.json
+kubectl apply -f memory-host.local.json
+```
+
+The runtime ConfigMap mounted by the host is created by the setup below; no memory task is sent until setup and prerequisites are available. The namespace's ordinary deletion collects this namespaced host; if you keep the namespace, retire the unused host explicitly after all memory work closes.
+
+
 Registration creates a source, not a running example:
 
 ```sh

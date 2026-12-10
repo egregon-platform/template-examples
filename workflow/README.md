@@ -18,7 +18,7 @@ After `ExternalClient workflow-client` and `Queue requests` are ready, run as th
 python3 workflow/connect-client.py --namespace <namespace>
 ```
 
-The script reads their actual live identities and grants this ExternalClient access to this Queue and its child MCP. It reads no credential. Re-run after recreating either resource, because the identities changed. The generated Role/Binding belong to the ExternalClient lifetime.
+The script reads their actual live identities and grants this ExternalClient access to this Queue and its child MCP. It reads no credential. Re-run after recreating either resource, because the identities changed. The namespaced Role/Binding belong to the ExternalClient lifetime. A separate binding grants native Workspace entry through the setup’s entry ClusterRole; it follows the installation namespace lifetime.
 
 An external application receives the client's key through the operator's trusted secret-delivery process. The key is not a template parameter and is not stored in this repository. Read the API URL from `ExternalClient.status.endpoints.api` and the Queue MCP from `Queue.status.mcp`; do not construct either from a guessed UID.
 

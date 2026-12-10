@@ -27,7 +27,16 @@ def main():
     binding = {'apiVersion': 'rbac.authorization.k8s.io/v1', 'kind': 'RoleBinding', 'metadata': metadata,
                'roleRef': {'apiGroup': 'rbac.authorization.k8s.io', 'kind': 'Role', 'name': metadata['name']},
                'subjects': [{'apiGroup': 'rbac.authorization.k8s.io', 'kind': 'User', 'name': subject['name']}]}
-    subprocess.run(kube + ['apply', '-f', '-'], input=json.dumps({'apiVersion': 'v1', 'kind': 'List', 'items': [role, binding]}).encode(), check=True)
+    namespace = json.loads(subprocess.check_output(['kubectl', 'get', 'namespace', args.namespace, '-o', 'json']))
+    # Workspace entry is separate from the namespaced Queue/client permissions.
+    # The setup already owns the entry ClusterRole. This binding follows the Namespace lifetime,
+    # since a cluster-scoped object cannot be owned by a namespaced ExternalClient.
+    entry = {'apiVersion': 'rbac.authorization.k8s.io/v1', 'kind': 'ClusterRoleBinding',
+             'metadata': {'name': args.namespace + '-workflow-client-entry',
+                          'ownerReferences': [{'apiVersion': 'v1', 'kind': 'Namespace', 'name': args.namespace, 'uid': namespace['metadata']['uid']}]},
+             'roleRef': {'apiGroup': 'rbac.authorization.k8s.io', 'kind': 'ClusterRole', 'name': args.namespace + '-entry'},
+             'subjects': binding['subjects']}
+    subprocess.run(kube + ['apply', '-f', '-'], input=json.dumps({'apiVersion': 'v1', 'kind': 'List', 'items': [role, binding, entry]}).encode(), check=True)
     print(json.dumps({'queue_mcp': mcp, 'external_client': client['metadata']['name'], 'subject': subject['name']}))
 
 
