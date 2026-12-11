@@ -1,4 +1,4 @@
-# Egregon examples
+# Egregon template examples
 
 Start with **[chat](chat/)**. Its `main.jsonnet` declares an Agent, the texts it receives, a readable skill, its Sandbox and its permissions on one page.
 

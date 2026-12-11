@@ -12,7 +12,7 @@ function(example, config)
     spec: {
       parameters_schema: { type: 'object', additionalProperties: false },
       source: {
-        repoURL: std.get(std.get(p, 'source', {}), 'url', 'https://github.com/egregon-platform/egregon-examples.git'),
+        repoURL: std.get(std.get(p, 'source', {}), 'url', 'https://github.com/egregon-platform/template-examples.git'),
         targetRevision: std.get(std.get(p, 'source', {}), 'revision', 'main'),
         path: example,
         directory: { include: 'main.jsonnet', jsonnet: { extVars: [
