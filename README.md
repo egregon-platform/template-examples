@@ -21,7 +21,7 @@ For the chat:
 
 ```sh
 jsonnet chat/config.example.jsonnet > chat.local.json
-# Edit the public settings: namespace, model, Route and Sandbox image.
+# Edit the public settings: namespace, Route and Sandbox image. Keep the model or override it.
 # Set source.revision to a commit or release tag for a reproducible installation.
 jsonnet registration.jsonnet --tla-str example=chat \
   --tla-str-file config=chat.local.json > chat-source.local.json
@@ -37,6 +37,8 @@ Repeat with the selected folder's configuration and name. **Read that folder's R
 
 ## Parameters and secrets
 
+**Routes are explicit; model names are optional.** Replace the sample Route references with ones authorised in your Workspace that serve the selected models. A model name never selects a Route. Keep the `model` values shown in each `config.example.jsonnet`, remove just the `model` field to use the same default, or supply another ID served by your Route. Keep the other fields, including `effort` where shown. The standalone chat uses `route` and `model` at the top level; the other agent examples use `models.<role>.route` and `models.<role>.model`. View needs neither.
+
 Only installation decisions belong in configuration: names, model/Route references, image, repository and GitHub adapter references where used. Prompt text is beside the agent. Extra project instructions are supplied explicitly, not substituted through a global string-replacement mechanism.
 
 The Git source of the templates (`source`) and the repository being worked on (`repository`) are different settings. GitHub consumer Template registrations are in [github-adapters](github-adapters/). No host-administration, physical-cluster or root-Workspace adapters are installed by these examples.
@@ -51,4 +53,4 @@ Delete a test Run through `egregon run delete` / the template-runs MCP as its cr
 
 These are working examples, not an additional workflow engine or a deployment framework. The workflow has no outbox/exactly-once or crash-recovery guarantee. Queue PROGRESS carries business results; FINAL only closes a subscription. See the workflow's replay/ACK instructions.
 
-The original team behaviour was ported from `zefir01/ai-platform` at `eace10d0ad3d4b7df0b30d0d94e056bd177c8ae1`; the public constructors and adapter schemas retain their source conventions.
+The original team behaviour was ported from `zefir01/ai-platform` at `eace10d0ad3d4b7df0b30d0d94e056bd177c8ae1`; the role model defaults and portable development chat instructions reflect `baa68eb13dc33ab7c131e14e3a635c227231c030`. The independent workflow uses `gpt-6.1-sol`, as in its example run.

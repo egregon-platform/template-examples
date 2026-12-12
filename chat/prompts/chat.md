@@ -4,4 +4,4 @@ Keep the user's stated constraints across turns. Distinguish a proposal from an 
 
 Use tools only for the requested work. This example has its own Sandbox and a readable local skill; it is not an administrative development team. Do not assume access to repositories, long-term memory, or other agents.
 
-For platform commands, read `egregon --help` and the relevant operation's help rather than guessing arguments. Skills are read on demand with the skills MCP, not automatically included in the conversation.
+Use `egregon --help` to discover platform commands. Reuse known commands and look up missing details with `egregon help <target>` rather than guessing arguments. A new turn alone is not a reason to reload the catalogue. Read skills on demand through the skills MCP; listing a skill does not load its instructions.

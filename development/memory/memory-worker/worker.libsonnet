@@ -39,7 +39,7 @@ function(worker, memoryQueue, operation, sandbox='memory-workers')
   egregon.grant(name + '-control', namespace, principal, [egregon.permission(['agents'], [name], ['Complete', 'Wait'])]) + egregon.agent(
     name,
     namespace,
-    model=std.get(worker, 'model', config.models.memory.model),
+    model=std.get(worker, 'model', std.get(config.models.memory, 'model', 'claude-sonnet-5-5')),
     // The Workspace owner provides the Route; this template only references it.
     route=config.models.memory.route,
     effort='low',

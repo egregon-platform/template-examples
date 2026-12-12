@@ -42,7 +42,7 @@ local projection(namespace, name, filter, types, recall, labels=null) = egregon.
   filter=filter,
   types=types,
   planner={
-    model: config.models.planner.model,
+    model: std.get(config.models.planner, 'model', 'claude-haiku-5-5'),
     effort: config.models.planner.effort,
     route: config.models.planner.route,
     prompts: { '00-planner': importstr 'prompts/planner.md' },

@@ -1,6 +1,7 @@
 local egregon = import '../../lib/egregon.libsonnet';
 local k8s = import '../../lib/k8s.libsonnet';
 local config = std.parseJson(std.extVar('config'));
+local model = std.get(config.models.workflow, 'model', 'gpt-6.1-sol');
 local prefix = 'wf-' + std.substr(std.sha256(std.extVar('app_name')), 0, 12);
 local roles = ['intake', 'budget', 'requirements', 'writer'];
 local agents = { [role]: prefix + '-' + role for role in roles };
@@ -43,7 +44,7 @@ egregon.grant(agents.intake + '-state', config.namespace, principals.intake, [
 ]) +
 egregon.agent(agents.intake,
               config.namespace,
-              model=config.models.workflow.model,
+              model=model,
               route=config.models.workflow.route,
               effort=config.models.workflow.effort,
               sandbox_name=prefix,
@@ -62,7 +63,7 @@ egregon.grant(agents.budget + '-state', config.namespace, principals.budget, [
 ]) +
 egregon.agent(agents.budget,
               config.namespace,
-              model=config.models.workflow.model,
+              model=model,
               route=config.models.workflow.route,
               effort=config.models.workflow.effort,
               sandbox_name=prefix,
@@ -81,7 +82,7 @@ egregon.grant(agents.requirements + '-state', config.namespace, principals.requi
 ]) +
 egregon.agent(agents.requirements,
               config.namespace,
-              model=config.models.workflow.model,
+              model=model,
               route=config.models.workflow.route,
               effort=config.models.workflow.effort,
               sandbox_name=prefix,
@@ -100,7 +101,7 @@ egregon.grant(agents.writer + '-state', config.namespace, principals.writer, [
 ]) +
 egregon.agent(agents.writer,
               config.namespace,
-              model=config.models.workflow.model,
+              model=model,
               route=config.models.workflow.route,
               effort=config.models.workflow.effort,
               sandbox_name=prefix,

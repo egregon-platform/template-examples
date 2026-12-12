@@ -10,7 +10,7 @@ function(name, task_id, assignment, dispatcher_namespace, dispatcher_name, creat
   };
   egregon.agent(name,
                 config.namespace,
-                model=config.models.qa.model,
+                model=std.get(config.models.qa, 'model', 'gpt-6.1-sol'),
                 route=config.models.qa.route,
                 effort=config.models.qa.effort,
                 sandbox_name=task_id + '-sandbox',

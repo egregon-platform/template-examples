@@ -1,4 +1,5 @@
 local config = std.parseJson(std.extVar('config'));
+local settings = std.get(config.models, 'reflect_researcher', config.models.memory);
 local egregon = import '../../../lib/egregon.libsonnet';
 // One TemplateRun of this source (created by the Queue-controller for a namespaced Queue) is one temporary researcher for ONE
 // external memory operation: prompts, the MemoryProjection that
@@ -134,9 +135,9 @@ function(memory_queue, task, sandbox='memory-workers')
   ]) + egregon.agent(
     base,
     namespace,
-    model=config.models.memory.model,
+    model=std.get(settings, 'model', 'claude-opus-5-5'),
     // The Route that serves the model; the Workspace owner creates it, the template never does.
-    route=config.models.memory.route,
+    route=settings.route,
     effort='low',
     default_bucket={ kind: 'ClusterBucket', name: 'files' },
     autostart=false,

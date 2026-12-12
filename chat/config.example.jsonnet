@@ -1,8 +1,8 @@
 {
   namespace: 'example-chat',
-  model: 'YOUR_MODEL_ID',
+  model: 'gpt-6.3-astra',
   route: { kind: 'Route', namespace: 'models', name: 'your-route' },
-  effort: 'low',
+  effort: 'high',
   sandbox_image: 'YOUR_EGREGON_SANDBOX_IMAGE',
   instructions: 'Be concise. Explain technical terms when they are first used.',
   source: { url: 'https://github.com/egregon-platform/template-examples.git', revision: 'main' },

@@ -12,7 +12,7 @@ function(namespace, workspace)
   // Prepared vendor guides stay in this MM-only family, separate from chat and Canon/Reality.
   local modernWebGuidanceFilter = [{ tags: ['Modern_Web_Guidance:*'], match: 'within_strict' }];
   local planner = {
-    model: config.models.planner.model,
+    model: std.get(config.models.planner, 'model', 'claude-haiku-5-5'),
     route: config.models.planner.route,
     effort: config.models.planner.effort,
     prompts: { '00-planner': importstr 'prompts/planner.md' },

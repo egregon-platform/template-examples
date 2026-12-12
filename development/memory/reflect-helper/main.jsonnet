@@ -1,4 +1,5 @@
 local config = std.parseJson(std.extVar('config'));
+local settings = std.get(config.models, 'reflect_researcher', config.models.memory);
 local egregon = import '../../../lib/egregon.libsonnet';
 // One TemplateRun of this source is one helper of a researcher: launched by the researcher's Agent through the personal Template-controller `invoke` (the Run is owned by that Agent and
 // lives in its namespace), it analyses parts of the researcher's material that arrive as messages and reports through Complete.
@@ -63,9 +64,9 @@ function(namespace, parent_name, slot, sandbox='memory-workers')
   ] + egregon.agent(
     helper,
     namespace,
-    model=config.models.memory.model,
+    model=std.get(settings, 'model', 'claude-opus-5-5'),
     // The Route that serves the model; the Workspace owner creates it, the template never does.
-    route=config.models.memory.route,
+    route=settings.route,
     effort='low',
     default_bucket={ kind: 'ClusterBucket', name: 'files' },
     autostart=true,

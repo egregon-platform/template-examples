@@ -7,7 +7,7 @@ function(name='chat', namespace=config.namespace, sandbox='chats')
   egregon.agent(
     name,
     namespace,
-    model=config.models.chat.model,
+    model=std.get(config.models.chat, 'model', 'gpt-6.3-astra'),
     route=config.models.chat.route,
     effort=config.models.chat.effort,
     smart_compaction=true,

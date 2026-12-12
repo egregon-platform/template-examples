@@ -1,4 +1,5 @@
 local config = std.parseJson(std.extVar('config'));
+local settings = std.get(config.models, 'reflect', config.models.memory);
 local egregon = import '../../../lib/egregon.libsonnet';
 // Reuse the shipped researcher's four simultaneous child slots. Budgets are instructions, not a runtime quota.
 local slots = std.range(1, 4);
@@ -76,8 +77,8 @@ local fill(text, values) = std.foldl(function(t, key) std.strReplace(t, '@' + ke
           ]) + egregon.agent(
       name,
       namespace,
-      model=std.get(variant, 'model', config.models.memory.model),
-      route=std.get(variant, 'route', config.models.memory.route),
+      model=std.get(variant, 'model', std.get(settings, 'model', 'gpt-6.1-sol')),
+      route=std.get(variant, 'route', settings.route),
       effort=std.get(variant, 'effort', if parent == null then 'high' else 'medium'),
       sandbox_name=sandbox,
       smart_compaction=std.get(variant, 'smart_compaction', null),

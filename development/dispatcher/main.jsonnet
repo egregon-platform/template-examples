@@ -18,7 +18,7 @@ function(name, creator_namespace, creator_name)
   [egregon.sandbox(name, config.namespace, config.sandbox_image, wave=1) { spec+: { volumes: [{ name: 'native-api', configMap: { name: 'example-runtime' } }], volume_mounts: [{ name: 'native-api', mountPath: '/opt/egregon-example', readOnly: true }] } }] +
   egregon.agent(name,
                 config.namespace,
-                model=config.models.dispatcher.model,
+                model=std.get(config.models.dispatcher, 'model', 'claude-opus-5-5'),
                 route=config.models.dispatcher.route,
                 effort=config.models.dispatcher.effort,
                 sandbox_name=name,

@@ -27,7 +27,7 @@ function(name, task_id, assignment, dispatcher_namespace, dispatcher_name, creat
                                   wave=-1),
   ] + egregon.agent(name,
                     config.namespace,
-                    model=config.models.researcher.model,
+                    model=std.get(config.models.researcher, 'model', 'claude-sonnet-5-5'),
                     route=config.models.researcher.route,
                     effort=config.models.researcher.effort,
                     sandbox_name=task_id + '-sandbox',

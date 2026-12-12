@@ -2,6 +2,8 @@
   namespace: 'example-workflow',
   sandbox_image: 'YOUR_EGREGON_SANDBOX_IMAGE',
   native_api: { server: 'https://YOUR_NATIVE_KCP_ENDPOINT', ca: '' },
-  models: { workflow: { model: 'YOUR_MODEL_ID', route: { kind: 'Route', namespace: 'models', name: 'your-route' }, effort: 'low' } },
+  models: {
+    workflow: { model: 'gpt-6.1-sol', route: { kind: 'Route', namespace: 'models', name: 'your-route' }, effort: 'medium' },
+  },
   source: { url: 'https://github.com/egregon-platform/template-examples.git', revision: 'main' },
 }

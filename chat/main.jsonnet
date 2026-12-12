@@ -40,7 +40,7 @@ egregon.grant('chat-skills', config.namespace, chatGroup, [
 // attaches it through Agent.spec.prompts_selectors. No other example is imported.
 egregon.agent('chat',
               config.namespace,
-              model=config.model,
+              model=std.get(config, 'model', 'gpt-6.3-astra'),
               route=config.route,
               effort=config.effort,
               sandbox_name='chat',

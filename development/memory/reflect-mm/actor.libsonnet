@@ -1,4 +1,5 @@
 local config = std.parseJson(std.extVar('config'));
+local settings = std.get(config.models, 'reflect', config.models.memory);
 local egregon = import '../../../lib/egregon.libsonnet';
 local helper = import '../reflect-low/actor.libsonnet';
 local fill(text, values) = std.foldl(function(t, key) std.strReplace(t, '@' + key + '@', values[key]), std.objectFields(values), text);
@@ -74,8 +75,8 @@ local fill(text, values) = std.foldl(function(t, key) std.strReplace(t, '@' + ke
            egregon.permission(['templateruns'], children, ['get', 'delete']),
          ])) + egregon.agent(name,
                              namespace,
-                             model=config.models.memory.model,
-                             route=config.models.memory.route,
+                             model=std.get(settings, 'model', 'gpt-6.1-sol'),
+                             route=settings.route,
                              effort='low',
                              sandbox_name=sandbox,
                              autostart=false,

@@ -76,7 +76,7 @@ function(memory, projection=null, knowledge_kind='general', sandbox='memory-work
   egregon.grant(name + '-control', namespace, principal, [egregon.permission(['agents'], [name], ['Complete', 'Wait'] + egregon.smartCompactionVerbs)]) + egregon.agent(
     name,
     namespace,
-    model=config.models.memory.model,
+    model=std.get(config.models.memory, 'model', 'claude-sonnet-5-5'),
     route=config.models.memory.route,
     effort='low',
     autostart=false,

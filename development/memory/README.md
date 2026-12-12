@@ -2,7 +2,7 @@
 
 This folder is a subsystem of the development example, not a dependency of the simple chat.
 
-- `bank-and-policies.libsonnet` declares the bank, accepted Canon/Reality/chat policies and named projections. Model/Route inputs are explicit configuration values.
+- `bank-and-policies.libsonnet` declares the bank, accepted Canon/Reality/chat policies and named projections. Route references are required; model names have defaults as shown in `../config.example.jsonnet`.
 - `task.libsonnet` derives task tags, fork policies, working projections and the memory addresses supplied to task agents. It does not create the architect or workers.
 - `install.libsonnet` composes those named memory declarations and registers their execution sources.
 - `host.jsonnet` declares the shared, lazy `memory-workers` Sandbox with its Namespace lifetime owner.

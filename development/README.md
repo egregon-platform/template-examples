@@ -15,7 +15,11 @@ This is the existing development-team organisation, not a new toy process. The e
 
 ## Configure
 
-Use this folder's `config.example.jsonnet`. Set the working GitHub repository and base branch, project instructions, per-role models/Routes, GitHub adapter references, the native API's public server/CA and memory reranking/embedding Routes. Git credentials remain in the installation's adapters.
+Use this folder's `config.example.jsonnet`. Set the working GitHub repository and base branch, project instructions, explicit model Routes, GitHub adapter references, the native API's public server/CA and memory reranking/embedding Routes. Git credentials remain in the installation's adapters.
+
+The `openai` and `anthropic` references in `config.example.jsonnet` are placeholders, not installed Routes. Set both or assign an explicit Route to each role. Each role can omit `model` for the ID shown in the sample. The implementer effort comes from the selected `implementer-medium`, `implementer-high` or `implementer-xhigh` Template.
+
+`models.memory` configures extraction and keepers, `models.reflect` configures Low and MM (including helpers and selection), and `models.reflect_researcher` configures the separate researcher and its helper. Older configurations with just `models.memory` share that explicit block across all three groups. A supplied group must contain its own Route. `models.planner` is separate, as are the reranking and embedding Routes.
 
 Prompt files use explicit named placeholders where a namespace/project value is needed. Their call sites show those values. There is no runtime search-and-replace of inherited instructions.
 

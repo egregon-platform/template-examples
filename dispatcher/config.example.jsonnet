@@ -1,10 +1,5 @@
 // Render with: jsonnet config.example.jsonnet > config.local.json
 // Route/ProtocolAdapter references point to resources supplied by your installation.
-local model = {
-  model: 'YOUR_MODEL_ID',
-  route: { kind: 'Route', namespace: 'models', name: 'your-route' },
-  effort: 'low',
-};
 {
   namespace: 'example-development',
   project: 'my-project',
@@ -18,7 +13,9 @@ local model = {
     http: { namespace: 'integrations', name: 'github-http' },
     ssh: { namespace: 'integrations', name: 'github-ssh', public_configmap: 'github-ssh-frontend-public' },
   },
-  models: { dispatcher: { model: 'YOUR_MODEL_ID', route: { kind: 'Route', namespace: 'models', name: 'your-route' }, effort: 'low' } },
+  models: {
+    dispatcher: { model: 'claude-opus-5-5', route: { kind: 'Route', namespace: 'models', name: 'your-route' }, effort: 'low' },
+  },
   // Used only for memory handoffs: an existing development project's memory.
   memory_namespace: 'example-development',
   source: { url: 'https://github.com/egregon-platform/template-examples.git', revision: 'main' },
